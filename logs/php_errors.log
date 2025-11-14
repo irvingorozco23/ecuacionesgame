@@ -1,0 +1,25 @@
+[13-Nov-2025 20:36:49 America/Mexico_City] PHP Warning:  Undefined variable $conn in C:\xampp\htdocs\algebra-mat\register_handler.php on line 36
+[13-Nov-2025 20:36:49 America/Mexico_City] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in C:\xampp\htdocs\algebra-mat\register_handler.php:36
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\algebra-mat\register_handler.php on line 36
+[13-Nov-2025 20:39:44 America/Mexico_City] PHP Warning:  Undefined variable $conn in C:\xampp\htdocs\algebra-mat\register_handler.php on line 36
+[13-Nov-2025 20:39:44 America/Mexico_City] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in C:\xampp\htdocs\algebra-mat\register_handler.php:36
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\algebra-mat\register_handler.php on line 36
+[13-Nov-2025 20:40:01 America/Mexico_City] PHP Warning:  Undefined variable $conn in C:\xampp\htdocs\algebra-mat\register_handler.php on line 36
+[13-Nov-2025 20:40:01 America/Mexico_City] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in C:\xampp\htdocs\algebra-mat\register_handler.php:36
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\algebra-mat\register_handler.php on line 36
+[13-Nov-2025 21:22:09 America/Mexico_City] PHP Warning:  Undefined variable $conn in C:\xampp\htdocs\algebra-mat\game_dashboard.php on line 22
+[13-Nov-2025 21:22:09 America/Mexico_City] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in C:\xampp\htdocs\algebra-mat\game_dashboard.php:22
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\algebra-mat\game_dashboard.php on line 22
+[13-Nov-2025 21:28:46 America/Mexico_City] PHP Warning:  Undefined variable $conn in C:\xampp\htdocs\algebra-mat\game_dashboard.php on line 22
+[13-Nov-2025 21:28:46 America/Mexico_City] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in C:\xampp\htdocs\algebra-mat\game_dashboard.php:22
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\algebra-mat\game_dashboard.php on line 22
