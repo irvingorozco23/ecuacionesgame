@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../app/config.php'; ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -48,16 +49,18 @@
                 <div class="meter-text">¡MÁXIMO!</div>
             </div>
 
-            <!-- BOTONES DE LOGIN/REGISTRO -->
-            <div class="auth-buttons">
-                <button class="login-btn" onclick="location.href='login.html'">
-                    🎮 INICIAR SESIÓN
-                </button>
-                <button class="register-btn" onclick="location.href='register.html'">
-                    📝 CREAR CUENTA
-                </button>
-            </div>
+            <?php if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true): ?>
+                <div class="auth-buttons">
+                    <button class="login-btn" onclick="location.href='login.html'">
+                        🎮 INICIAR SESIÓN
+                    </button>
+                    <button class="register-btn" onclick="location.href='register.html'">
+                        📝 CREAR CUENTA
+                    </button>
+                </div>
+            <?php endif; ?>
 
+            <!-- BOTÓN CORREGIDO: Se ha quitado el onclick="" -->
             <button class="start-btn" id="startButton">
                 <span class="btn-text">¡INICIAR AVENTURA!</span>
                 <div class="btn-glow"></div>
@@ -78,7 +81,22 @@
         </audio>
     </div>
 
-    <!-- LÍNEA 69: Se llama al JavaScript externo -->
+    <!-- MODAL DE DIFICULTAD (Versión única, sin duplicados) -->
+    <div id="modalDificultad" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <h2>Elige el Nivel de Dificultad</h2>
+            <p>¿Qué tan valiente te sientes hoy?</p>
+            <div class="modal-buttons">
+                <button class="btn-dificultad facil" data-dificultad="facil">🌱 Fácil</button>
+                <button class="btn-dificultad medio" data-dificultad="medio">🔥 Medio</button>
+                <button class="btn-dificultad dificil" data-dificultad="difícil">🧠 Difícil</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ARCHIVO JAVASCRIPT (¡ESTO FALTABA!) -->
     <script src="assets/js/script.js"></script>
+    
 </body>
 </html>

@@ -1,22 +1,14 @@
 <?php
-session_start();
+// 1. Incluye la base de datos. Esto define $db y inicia la sesión.
+require_once dirname(__DIR__) . '/database.php';
 
-// Crear conexión directamente
-$servername = "127.0.0.1";
-$username = "root";
-$password = "";
-$database = "algebra_game";
-
-$conn = new mysqli($servername, $username, $password, $database);
-if ($conn->connect_error) {
-    die("Error de conexión: " . $conn->connect_error);
-}
-
-// Ruta corregida: Sube a 'app/' y baja a 'models/'
+// 2. Incluye el DAO de Admin (el original lo necesitaba)
 require_once dirname(__DIR__) . '/models/AdministradorDAO.php';
 
+// 3. BORRAMOS LA CONEXIÓN MANUAL ANTIGUA
+// $servername = "127.0.0.1"; ... $conn = new mysqli(...);
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    // Ruta corregida: Sube a 'app/', sube a la raíz, baja a 'public/'
     header("Location: ../../public/login.html");
     exit();
 }
@@ -27,29 +19,29 @@ try {
     
     if (empty($email) || empty($password)) {
         $_SESSION['error'] = 'Email y contraseña son obligatorios';
-        // Ruta corregida:
         header("Location: ../../public/login.html");
         exit();
     }
     
-    // PRIMERO buscar en ADMINISTRADORES
-    $adminDAO = new AdministradorDAO();
+    // 4. CORREGIMOS EL DAO PARA QUE USE LA CONEXIÓN $db
+    // (Asegúrate de arreglar AdministradorDAO.php en el siguiente paso)
+    $adminDAO = new AdministradorDAO($db); 
     $admin = $adminDAO->buscarPorEmail($email);
     
     if ($admin && password_verify($password, $admin['password'])) {
         // ES ADMINISTRADOR
-        $_SESSION['admin_id'] = $admin['id'];
-        $_SESSION['admin_email'] = $admin['email'];
-        $_SESSION['admin_nombre'] = $admin['username'];
+        $_SESSION['user_id'] = $admin['id'];
+        $_SESSION['username'] = $admin['username'];
+        $_SESSION['logged_in'] = true;
         $_SESSION['role'] = 'admin';
         
-        // Ruta corregida: (Asumiendo que admin_dashboard.php estará en public/)
-        header("Location: ../../public/admin_dashboard.php");
+        // Redirige al index como pediste
+        header("Location: ../../public/index.php"); 
         exit();
     }
     
-    // SI NO es admin, buscar en USUARIOS normales
-    $stmt = $conn->prepare("SELECT * FROM usuarios WHERE email = ? AND activo = 1");
+    // 5. USAMOS EL $db GLOBAL (de database.php) en lugar de $conn
+    $stmt = $db->prepare("SELECT * FROM usuarios WHERE email = ? AND activo = 1");
     $stmt->bind_param("s", $email);
     $stmt->execute();
     $result = $stmt->get_result();
@@ -57,7 +49,6 @@ try {
     
     if (!$usuario || !password_verify($password, $usuario['password'])) {
         $_SESSION['error'] = 'Email o contraseña incorrectos';
-        // Ruta corregida:
         header("Location: ../../public/login.html");
         exit();
     }
@@ -66,21 +57,17 @@ try {
     $_SESSION['user_id'] = $usuario['id'];
     $_SESSION['user_email'] = $usuario['email'];
     $_SESSION['user_nombre'] = $usuario['username'];
+    $_SESSION['logged_in'] = true; // Variable de sesión que pediste
     $_SESSION['role'] = 'user';
     
-    // Ruta corregida:
-    header("Location: ../../public/game_dashboard.php");
+    // Redirige al index como pediste
+    header("Location: ../../public/index.php"); 
     exit();
     
 } catch (Exception $e) {
     error_log("Error en login_handler: " . $e->getMessage());
     $_SESSION['error'] = 'Error del servidor. Intenta más tarde.';
-    // Ruta corregida:
     header("Location: ../../public/login.html");
     exit();
-} finally {
-    // Cerrar conexión
-    if (isset($conn)) {
-        $conn->close();
-    }
 }
+?>

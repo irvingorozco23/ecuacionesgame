@@ -2,19 +2,18 @@
 class AdministradorDAO {
     private $db;
     
-    public function __construct() {
-        // Crear conexión directamente
-        $servername = "127.0.0.1";
-        $username = "root";
-        $password = "";
-        $database = "algebra_game";
-        
-        $this->db = new mysqli($servername, $username, $password, $database);
-        
+    // 1. Modificamos el constructor para RECIBIR la conexión
+    public function __construct($db_connection) {
+        $this->db = $db_connection;
+
+        // 2. Verificamos si la conexión es válida (opcional pero bueno)
         if ($this->db->connect_error) {
             die("Error de conexión en AdministradorDAO: " . $this->db->connect_error);
         }
     }
+    
+    // 3. BORRAMOS LA CONEXIÓN MANUAL ANTIGUA
+    // public function __construct() { ... new mysqli(...) ... }
     
     public function buscarPorEmail($email) {
         // Verificar si la tabla existe primero
@@ -50,11 +49,7 @@ class AdministradorDAO {
         return $result->fetch_assoc();
     }
     
-    // Destructor para cerrar conexión
-    public function __destruct() {
-        if ($this->db) {
-            $this->db->close();
-        }
-    }
+    // 4. BORRAMOS EL DESTRUCTOR
+    // public function __destruct() { ... }
 }
 ?>

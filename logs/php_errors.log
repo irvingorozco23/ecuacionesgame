@@ -23,3 +23,14 @@ Stack trace:
 Stack trace:
 #0 {main}
   thrown in C:\xampp\htdocs\algebra-mat\game_dashboard.php on line 22
+[14-Nov-2025 01:48:36 America/Mexico_City] Database Error: Access denied for user 'root'@'localhost' (using password: NO)
+[14-Nov-2025 01:51:39 America/Mexico_City] Database Error: Access denied for user 'root'@'localhost' (using password: NO)
+[14-Nov-2025 02:13:31 America/Mexico_City] Database Error: Unknown database 'algebra_game'
+[14-Nov-2025 02:25:07 America/Mexico_City] Database Error: Unknown database 'algebra_game'
+[14-Nov-2025 02:25:25 America/Mexico_City] Database Error: Unknown database 'algebra_game'
+[14-Nov-2025 02:36:10 America/Mexico_City] Database Error: Access denied for user 'root'@'localhost' (using password: YES)
+[14-Nov-2025 02:36:21 America/Mexico_City] Database Error: Access denied for user 'root'@'localhost' (using password: YES)
+[14-Nov-2025 02:36:38 America/Mexico_City] Database Error: Access denied for user 'root'@'localhost' (using password: YES)
+[14-Nov-2025 02:36:43 America/Mexico_City] Database Error: Access denied for user 'root'@'localhost' (using password: YES)
+[14-Nov-2025 04:24:03 America/Mexico_City] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\algebra-mat\public\index_reino.php:1) in C:\xampp\htdocs\algebra-mat\public\index_reino.php on line 132
+[14-Nov-2025 04:28:13 America/Mexico_City] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\algebra-mat\public\index_reino.php:1) in C:\xampp\htdocs\algebra-mat\public\index_reino.php on line 132

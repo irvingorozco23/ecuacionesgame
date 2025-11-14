@@ -27,7 +27,7 @@ define('RECAPTCHA_SECRET_KEY', '6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe');    /
 // ============================================
 
 // Configuración de Base de Datos
-define('DB_HOST', 'localhost');
+define('DB_HOST', 'localhost:3310');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 define('DB_NAME', 'algebra_game');
