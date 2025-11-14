@@ -291,18 +291,30 @@ function progreso_nivel($puntos) {
 }
 
 // Auto-crear directorios
+// (Se ajusta la ruta para que funcione desde /app/)
+$base_dir = dirname(__DIR__); // Apunta a /ALGEBRA-MAT/
 $dirs = ['logs', 'uploads', 'cache', 'assets'];
 foreach ($dirs as $dir) {
-    if (!is_dir(__DIR__ . '/' . $dir)) {
-        @mkdir(__DIR__ . '/' . $dir, 0755, true);
+    // Si el directorio está fuera de 'app' (como logs, uploads, cache)
+    if (in_array($dir, ['logs', 'uploads', 'cache'])) {
+        if (!is_dir($base_dir . '/' . $dir)) {
+            @mkdir($base_dir . '/' . $dir, 0755, true);
+        }
+    } 
+    // Si el directorio está dentro de 'public' (como assets)
+    else if ($dir === 'assets') {
+         if (!is_dir($base_dir . '/public/' . $dir)) {
+            @mkdir($base_dir . '/public/' . $dir, 0755, true);
+        }
     }
 }
 
 // Configuración de errores
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', 1); // 1 para desarrollo, 0 para producción
 ini_set('log_errors', 1);
-ini_set('error_log', __DIR__ . '/logs/php_errors.log');
+// Ruta corregida: Sube un nivel desde 'app' y luego entra a 'logs'
+ini_set('error_log', $base_dir . '/logs/php_errors.log');
 
 // Constantes adicionales
 define('EJERCICIOS_POR_SUBTEMA', 4);

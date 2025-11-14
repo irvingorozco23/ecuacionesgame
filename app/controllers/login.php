@@ -7,9 +7,10 @@
  */
 
 header('Content-Type: application/json');
-require_once 'config.php';
-require_once 'database.php';
-require_once 'AdministradorDAO.php';
+// Rutas corregidas:
+require_once dirname(__DIR__) . '/config.php';
+require_once dirname(__DIR__) . '/database.php';
+require_once dirname(__DIR__) . '/models/AdministradorDAO.php';
 
 // Solo aceptar POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -63,51 +64,47 @@ try {
     }
     
     // ============================================
-    // BUSCAR USUARIO
+    // BUSCAR USUARIO (PRIMERO EN ADMINISTRADORES)
     // ============================================
-    
-   // ============================================
-// BUSCAR USUARIO (PRIMERO EN ADMINISTRADORES)
-// ============================================
 
-// PRIMERO buscar en ADMINISTRADORES
-$adminDAO = new AdministradorDAO(); // Necesitarás crear esta clase
-$admin = $adminDAO->buscarPorEmail($email);
+    // PRIMERO buscar en ADMINISTRADORES
+    $adminDAO = new AdministradorDAO();
+    $admin = $adminDAO->buscarPorEmail($email);
 
-if ($admin && verificar_password($password, $admin['password'])) {
-    // ES ADMINISTRADOR - Crear sesión de admin
-    $sesionDAO = new SesionDAO();
-    $token = generar_token_sesion();
-    
-    if (!$sesionDAO->crear($admin['id'], $token, 'admin')) {
-        json_response(false, 'Error al crear sesión de administrador');
+    if ($admin && verificar_password($password, $admin['password'])) {
+        // ES ADMINISTRADOR - Crear sesión de admin
+        $sesionDAO = new SesionDAO();
+        $token = generar_token_sesion();
+        
+        if (!$sesionDAO->crear($admin['id'], $token, 'admin')) {
+            json_response(false, 'Error al crear sesión de administrador');
+        }
+        
+        // Registrar login exitoso
+        registrar_intento_login($db, $email, true);
+        
+        json_response(true, '¡Bienvenido Administrador! 👑', [
+            'token' => $token,
+            'role' => 'admin',
+            'admin' => [
+                'id' => $admin['id'],
+                'nombre' => $admin['username'],
+                'email' => $admin['email'],
+                'nivel_acceso' => $admin['nivel_acceso']
+            ],
+            'redirect' => '../../public/admin_dashboard.php'
+        ]);
     }
-    
-    // Registrar login exitoso
-    registrar_intento_login($db, $email, true);
-    
-    json_response(true, '¡Bienvenido Administrador! 👑', [
-        'token' => $token,
-        'role' => 'admin',
-        'admin' => [
-            'id' => $admin['id'],
-            'nombre' => $admin['nombre'],
-            'email' => $admin['email'],
-            'nivel_acceso' => $admin['nivel_acceso']
-        ],
-        'redirect' => 'admin_dashboard.php'
-    ]);
-}
 
-// SI NO es admin, buscar en USUARIOS normales
-$usuarioDAO = new UsuarioDAO();
-$usuario = $usuarioDAO->buscarPorEmail($email);
+    // SI NO es admin, buscar en USUARIOS normales
+    $usuarioDAO = new UsuarioDAO();
+    $usuario = $usuarioDAO->buscarPorEmail($email);
     
     // ============================================
     // VERIFICAR CONTRASEÑA
     // ============================================
     
-    if (!verificar_password($password, $usuario['password'])) {
+    if (!$usuario || !verificar_password($password, $usuario['password'])) {
         registrar_intento_login($db, $email, false);
         json_response(false, 'Email o contraseña incorrectos');
     }
@@ -239,7 +236,7 @@ $usuario = $usuarioDAO->buscarPorEmail($email);
     json_response(true, '¡Bienvenido de vuelta! 🎉', [
         'token' => $token,
         'role' => 'user',
-        'redirect' => 'game_dashboard.php',
+        'redirect' => '../../public/game_dashboard.php',
         'usuario' => [
             'id' => $usuario['id'],
             'username' => $usuario['username'],
@@ -271,4 +268,3 @@ $usuario = $usuarioDAO->buscarPorEmail($email);
     error_log("Error en login: " . $e->getMessage());
     json_response(false, 'Error del servidor. Intenta más tarde.');
 }
-?>

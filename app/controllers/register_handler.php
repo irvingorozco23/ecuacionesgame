@@ -1,8 +1,12 @@
 <?php
-require_once 'database.php';
+session_start();
+
+// Ruta corregida: Sube a 'app/' y encuentra 'database.php'
+require_once dirname(__DIR__) . '/database.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: register.html");
+    // Ruta corregida:
+    header("Location: ../../public/register.html");
     exit();
 }
 
@@ -28,19 +32,22 @@ try {
     // Validaciones básicas
     if (empty($username) || empty($email) || empty($password)) {
         $_SESSION['error'] = "Todos los campos son obligatorios";
-        header("Location: register.html");
+        // Ruta corregida:
+        header("Location: ../../public/register.html");
         exit();
     }
 
     if ($password !== $confirm_password) {
         $_SESSION['error'] = "Las contraseñas no coinciden";
-        header("Location: register.html");
+        // Ruta corregida:
+        header("Location: ../../public/register.html");
         exit();
     }
 
     if (strlen($password) < 6) {
         $_SESSION['error'] = "La contraseña debe tener al menos 6 caracteres";
-        header("Location: register.html");
+        // Ruta corregida:
+        header("Location: ../../public/register.html");
         exit();
     }
 
@@ -52,7 +59,8 @@ try {
 
     if ($check_email->num_rows > 0) {
         $_SESSION['error'] = "Este email ya está registrado";
-        header("Location: register.html");
+        // Ruta corregida:
+        header("Location: ../../public/register.html");
         exit();
     }
 
@@ -64,7 +72,8 @@ try {
 
     if ($check_username->num_rows > 0) {
         $_SESSION['error'] = "Este nombre de usuario ya está en uso";
-        header("Location: register.html");
+        // Ruta corregida:
+        header("Location: ../../public/register.html");
         exit();
     }
 
@@ -77,18 +86,21 @@ try {
 
     if ($stmt->execute()) {
         $_SESSION['success'] = "¡Cuenta creada exitosamente! Ahora puedes iniciar sesión";
-        header("Location: login.html");
+        // Ruta corregida:
+        header("Location: ../../public/login.html");
         exit();
     } else {
         $_SESSION['error'] = "Error al crear la cuenta. Intenta nuevamente.";
-        header("Location: register.html");
+        // Ruta corregida:
+        header("Location: ../../public/register.html");
         exit();
     }
     
 } catch (Exception $e) {
     error_log("Error en register_handler: " . $e->getMessage());
     $_SESSION['error'] = "Error del servidor. Intenta más tarde.";
-    header("Location: register.html");
+    // Ruta corregida:
+    header("Location: ../../public/register.html");
     exit();
 } finally {
     // Cerrar conexión
@@ -96,4 +108,3 @@ try {
         $conn->close();
     }
 }
-?>

@@ -7,8 +7,9 @@
  */
 
 header('Content-Type: application/json');
-require_once 'config.php';
-require_once 'database.php';
+// Rutas corregidas:
+require_once dirname(__DIR__) . '/config.php';
+require_once dirname(__DIR__) . '/database.php';
 
 // Solo aceptar POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -65,4 +66,3 @@ try {
     error_log("Error en verificación: " . $e->getMessage());
     json_response(false, 'Error del servidor. Intenta más tarde.');
 }
-?>

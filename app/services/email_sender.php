@@ -6,7 +6,8 @@
  * ============================================
  */
 
-require_once 'config.php';
+// Ruta corregida: Sube un nivel desde 'services' a 'app'
+require_once dirname(__DIR__) . '/config.php';
 
 class EmailSender {
     

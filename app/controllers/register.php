@@ -7,9 +7,10 @@
  */
 
 header('Content-Type: application/json');
-require_once 'config.php';
-require_once 'database.php';
-require_once 'email_sender.php';
+// Rutas corregidas:
+require_once dirname(__DIR__) . '/config.php';
+require_once dirname(__DIR__) . '/database.php';
+require_once dirname(__DIR__) . '/services/email_sender.php';
 
 // Solo aceptar POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -126,4 +127,3 @@ try {
     error_log("Error en registro: " . $e->getMessage());
     json_response(false, 'Error del servidor. Por favor, intenta más tarde.');
 }
-?>

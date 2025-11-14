@@ -6,7 +6,8 @@
  * ============================================
  */
 
-require_once 'config.php';
+// Ruta corregida: __DIR__ apunta a 'app', por lo que encuentra 'config.php'
+require_once __DIR__ . '/config.php';
 
 // ============================================
 // CLASE: Database (Singleton)

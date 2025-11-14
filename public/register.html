@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Algebra Game</title>
+    
+    <!-- LÍNEA 7: Se llama al CSS externo -->
+    <link rel="stylesheet" href="assets/css/style_register.css">
+</head>
+<body>
+    <div class="register-container">
+        <h1 class="register-title">🧠 ALGEBRA GAME</h1>
+        <p class="register-subtitle">Únete a la aventura matemática</p>
+
+        <?php if (isset($_SESSION['error'])): ?>
+            <div class="error-message">
+                <?php echo $_SESSION['error']; unset($_SESSION['error']); ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if (isset($_SESSION['success'])): ?>
+            <div class="success-message">
+                <?php echo $_SESSION['success']; unset($_SESSION['success']); ?>
+            </div>
+        <?php endif; ?>
+
+        <form action="../app/controllers/register_handler.php" method="POST">
+            <div class="form-group">
+                <label class="form-label">👤 Nombre de usuario:</label>
+                <input type="text" name="username" class="form-input" required placeholder="Tu nombre de usuario">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">📧 Email:</label>
+                <input type="email" name="email" class="form-input" required placeholder="tu@email.com">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">🔒 Contraseña:</label>
+                <input type="password" name="password" class="form-input" required placeholder="Mínimo 6 caracteres">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">✅ Confirmar contraseña:</label>
+                <input type="password" name="confirm_password" class="form-input" required placeholder="Repite tu contraseña">
+            </div>
+
+            <button type="submit" class="register-btn">🚀 CREAR MI CUENTA</button>
+        </form>
+
+        <div class="register-links">
+            <a href="login.html">🎮 Ya tengo cuenta</a> | 
+            <a href="index.html">🏠 Volver al inicio</a>
+        </div>
+    </div>
+</body>
+</html>

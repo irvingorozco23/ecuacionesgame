@@ -12,10 +12,12 @@ if ($conn->connect_error) {
     die("Error de conexión: " . $conn->connect_error);
 }
 
-require_once 'AdministradorDAO.php';
+// Ruta corregida: Sube a 'app/' y baja a 'models/'
+require_once dirname(__DIR__) . '/models/AdministradorDAO.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: login.html");
+    // Ruta corregida: Sube a 'app/', sube a la raíz, baja a 'public/'
+    header("Location: ../../public/login.html");
     exit();
 }
 
@@ -25,7 +27,8 @@ try {
     
     if (empty($email) || empty($password)) {
         $_SESSION['error'] = 'Email y contraseña son obligatorios';
-        header("Location: login.html");
+        // Ruta corregida:
+        header("Location: ../../public/login.html");
         exit();
     }
     
@@ -40,7 +43,8 @@ try {
         $_SESSION['admin_nombre'] = $admin['username'];
         $_SESSION['role'] = 'admin';
         
-        header("Location: admin_dashboard.php");
+        // Ruta corregida: (Asumiendo que admin_dashboard.php estará en public/)
+        header("Location: ../../public/admin_dashboard.php");
         exit();
     }
     
@@ -53,7 +57,8 @@ try {
     
     if (!$usuario || !password_verify($password, $usuario['password'])) {
         $_SESSION['error'] = 'Email o contraseña incorrectos';
-        header("Location: login.html");
+        // Ruta corregida:
+        header("Location: ../../public/login.html");
         exit();
     }
     
@@ -63,13 +68,15 @@ try {
     $_SESSION['user_nombre'] = $usuario['username'];
     $_SESSION['role'] = 'user';
     
-    header("Location: game_dashboard.php");
+    // Ruta corregida:
+    header("Location: ../../public/game_dashboard.php");
     exit();
     
 } catch (Exception $e) {
     error_log("Error en login_handler: " . $e->getMessage());
     $_SESSION['error'] = 'Error del servidor. Intenta más tarde.';
-    header("Location: login.html");
+    // Ruta corregida:
+    header("Location: ../../public/login.html");
     exit();
 } finally {
     // Cerrar conexión
@@ -77,4 +84,3 @@ try {
         $conn->close();
     }
 }
-?>
